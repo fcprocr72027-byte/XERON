@@ -1,0 +1,13 @@
+services:
+  xeron-bot:
+    build: .
+    container_name: xeron-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # ذخیره‌ی دائمیِ وضعیت/اقتصاد/پروفایل و... - با ری‌دیپلوی یا ری‌استارتِ کانتینر از بین نمی‌ره
+      - xeron-data:/data
+
+volumes:
+  xeron-data:
